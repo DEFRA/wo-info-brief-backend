@@ -1,4 +1,3 @@
-from dataclasses import field
 import json
 from pathlib import Path
 
@@ -6,6 +5,7 @@ import pytest
 from fastapi.testclient import TestClient
 
 from app.main import app
+
 
 @pytest.fixture
 def valid_report_submission():

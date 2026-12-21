@@ -1,12 +1,11 @@
-from fastapi import APIRouter, HTTPException, Depends
-from fastapi import Request
+from fastapi import APIRouter, HTTPException, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 from fastapi.routing import APIRoute
-
 from pydantic import BaseModel, Field
 
 from app.reports.submission_location import SiteLocation
+
 
 class ReportValidationRoute(APIRoute):
     def get_route_handler(self):
@@ -51,7 +50,7 @@ class ReportSubmission(BaseModel):
 router = APIRouter(route_class=ReportValidationRoute)
 
 @router.post("/api/v1/reports")
-async def submit_report(report: ReportSubmission) -> None:
+async def submit_report(_report: ReportSubmission) -> None:
     raise HTTPException(
         status_code=501,
         detail="Report submission is not implemented yet.",

@@ -3,6 +3,7 @@ import pytest
 
 from app.reports import submission_location
 
+
 @pytest.mark.parametrize(
     "grid_reference", ["TQ 30000 80000", "tq 300 800", "TQ3000080000"],
 )
