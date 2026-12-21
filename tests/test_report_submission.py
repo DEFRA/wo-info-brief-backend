@@ -1,0 +1,30 @@
+from dataclasses import field
+import json
+from pathlib import Path
+
+import pytest
+from fastapi.testclient import TestClient
+
+from app.main import app
+
+@pytest.fixture
+def valid_report_submission():
+    path = Path(__file__).parent / "fixtures" / "valid_report_submission.json"
+    return json.loads(path.read_text(encoding="utf-8"))
+
+@pytest.fixture
+def client():
+    return TestClient(app)
+
+def test_submission_rejects_malformed_grid_reference(
+        client, valid_report_submission
+):
+    valid_report_submission["site"]["location"] = "TQ 300 80"
+
+    response = client.post("/api/v1/reports", json=valid_report_submission)
+    assert response.status_code == 400, response.text
+
+    error = response.json()["error"]
+
+    assert error["code"] == "VALIDATION_ERROR"
+    assert [field["field"] for field in error["fields"]] == ["site.location"]

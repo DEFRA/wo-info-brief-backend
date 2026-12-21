@@ -1,0 +1,40 @@
+{
+    "site": {
+        "name": "Former Industrial Site",
+        "road": "Mill Lane",
+        "town": "Leeds",
+        "location": "SE 12345 67890",
+        "description": "Former industrial site with evidence of material storage."
+    },
+    "satelliteImages": {
+        "before": {
+            "fileId": "file-001",
+            "captureDate": "2026-06-15"
+        },
+        "after": {
+            "fileId": "file-002",
+            "captureDate": "2026-11-20"
+        }
+    },
+    "imageObservations": [
+        {
+            "text": "Additional material visible in the northern section of the site."
+        }
+    ],
+    "imageLimitation": "Image resolution limits identification of individual materials.",
+    "imageCitation": "Satellite imagery is supplied for investigation.",
+    "supportingReports": {
+        "nirs": [
+        {
+            "reference": "NIRS12345678",
+            "reportDate": "2026-10-15"
+        }
+    ],
+    "memx": [
+        {
+            "reference": "MEMX123456"
+        }
+    ],
+    "hostileSite": []
+    }
+}
