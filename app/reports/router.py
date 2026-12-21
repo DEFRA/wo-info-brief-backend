@@ -49,7 +49,29 @@ class ReportSubmission(BaseModel):
 
 router = APIRouter(route_class=ReportValidationRoute)
 
-@router.post("/api/v1/reports")
+class ValidationFieldError(BaseModel):
+    field: str
+    message: str
+
+class ValidationErrorDetails(BaseModel):
+    code: str
+    message: str
+    fields: list[ValidationFieldError]
+
+class ValidationErrorResponse(BaseModel):
+    error: ValidationErrorDetails
+
+@router.post(
+    "/api/v1/reports",
+    response_model=None,
+    responses={
+        400: {
+            "model": ValidationErrorResponse,
+            "description": "Invalid report submission."
+        }
+    },
+)
+
 async def submit_report(_report: ReportSubmission) -> None:
     raise HTTPException(
         status_code=501,

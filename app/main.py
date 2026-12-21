@@ -37,6 +37,15 @@ app.include_router(health_router)
 app.include_router(example_router)
 app.include_router(reports_router)
 
+default_openapi = app.openapi
+
+def custom_openapi() -> dict:
+    schema = default_openapi()
+    responses = schema["paths"]["/api/v1/reports"]["post"]["responses"]
+    responses.pop("422", None)
+    return schema
+
+app.openapi = custom_openapi
 
 def main() -> None:  # pragma: no cover
     if config.http_proxy:
