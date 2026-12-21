@@ -16,6 +16,13 @@ def valid_report_submission():
 def client():
     return TestClient(app)
 
+def test_submission_with_valid_location_reaches_handler(
+        client, valid_report_submission
+):
+    response = client.post("/api/v1/reports", json=valid_report_submission)
+
+    assert response.status_code == 501, response.text
+
 def test_submission_rejects_malformed_grid_reference(
         client, valid_report_submission
 ):
