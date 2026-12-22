@@ -30,8 +30,22 @@ def test_submission_rejects_malformed_grid_reference(
 
     response = client.post("/api/v1/reports", json=valid_report_submission)
     assert response.status_code == 400, response.text
-
     error = response.json()["error"]
 
     assert error["code"] == "VALIDATION_ERROR"
     assert [field["field"] for field in error["fields"]] == ["site.location"]
+
+def test_submission_rejects_missing_before_image_file_id(
+        client, valid_report_submission
+):
+    del valid_report_submission["satelliteImages"]["before"]["fileId"]
+
+    response = client.post("/api/v1/reports", json=valid_report_submission)
+
+    assert response.status_code == 400, response.text
+
+    error = response.json()["error"]
+    assert error["code"] == "VALIDATION_ERROR"
+    assert [field["field"] for field in error["fields"]] == [
+        "satelliteImages.before.fileId"
+    ]

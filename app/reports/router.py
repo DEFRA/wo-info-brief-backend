@@ -1,3 +1,5 @@
+from datetime import date
+
 from fastapi import APIRouter, HTTPException, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
@@ -44,8 +46,17 @@ class ReportSite(SiteLocation):
     town: str
     description: str
 
+class SatelliteImage(BaseModel):
+    file_id: str = Field(alias="fileId")
+    capture_date: date = Field(alias="captureDate")
+
+class SatelliteImages(BaseModel):
+    before: SatelliteImage
+    after: SatelliteImage
+
 class ReportSubmission(BaseModel):
     site: ReportSite
+    satellite_images: SatelliteImages = Field(alias="satelliteImages")
 
 router = APIRouter(route_class=ReportValidationRoute)
 
