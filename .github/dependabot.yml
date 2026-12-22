@@ -21,7 +21,7 @@ updates:
     versioning-strategy: increase
 
     allow:
-      - dependency-type: direct
+      - dependency-type: all
 
   - package-ecosystem: github-actions
     directory: /
@@ -41,9 +41,6 @@ updates:
 
   - package-ecosystem: docker
     directory: /
-
-    cooldown:
-      default-days: 7
 
     groups:
       docker:
