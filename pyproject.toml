@@ -9,11 +9,11 @@ dependencies = [
     "aws-embedded-metrics==3.5.0",
     "dnspython==2.9.2",
     "ecs-logging==2.3.0",
-    "fastapi==0.167.0",
+    "fastapi==0.168.1",
     "httpx2==2.18.1",
     "pydantic-settings==2.16.4",
     "pymongo[aws,encryption,snappy,zstd]==4.20.3",
-    "uvicorn==0.56.0",
+    "uvicorn==0.57.0",
 ]
 
 [dependency-groups]
