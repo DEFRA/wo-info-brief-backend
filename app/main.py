@@ -10,6 +10,7 @@ from app.common.tracing import TraceIdMiddleware
 from app.config import config
 from app.example.router import router as example_router
 from app.health.router import router as health_router
+from app.reports.router import router as reports_router
 
 logger = getLogger(__name__)
 
@@ -34,7 +35,19 @@ app.add_middleware(TraceIdMiddleware)
 # Setup Routes
 app.include_router(health_router)
 app.include_router(example_router)
+app.include_router(reports_router)
 
+default_openapi = app.openapi
+
+def custom_openapi() -> dict:
+    schema = default_openapi()
+    paths = schema.get("paths", {})
+    operation = paths.get("/api/v1/reports", {}).get("post", {})
+    responses = operation.get("responses", {})
+    responses.pop("422", None)
+    return schema
+
+app.openapi = custom_openapi
 
 def main() -> None:  # pragma: no cover
     if config.http_proxy:
