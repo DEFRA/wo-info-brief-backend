@@ -41,7 +41,9 @@ default_openapi = app.openapi
 
 def custom_openapi() -> dict:
     schema = default_openapi()
-    responses = schema["paths"]["/api/v1/reports"]["post"]["responses"]
+    paths = schema.get("paths", {})
+    operation = paths.get("/api/v1/reports", {}).get("post", {})
+    responses = operation.get("responses", {})
     responses.pop("422", None)
     return schema
 
