@@ -5,6 +5,7 @@ import pytest
 from fastapi.testclient import TestClient
 
 from app.main import app
+from app.reports.router import ReportSubmission
 
 
 @pytest.fixture
@@ -29,9 +30,9 @@ def test_submission_rejects_malformed_grid_reference(
     valid_report_submission["site"]["location"] = "TQ 300 80"
 
     response = client.post("/api/v1/reports", json=valid_report_submission)
+
     assert response.status_code == 400, response.text
     error = response.json()["error"]
-
     assert error["code"] == "VALIDATION_ERROR"
     assert [field["field"] for field in error["fields"]] == ["site.location"]
 
@@ -43,9 +44,27 @@ def test_submission_rejects_missing_before_image_file_id(
     response = client.post("/api/v1/reports", json=valid_report_submission)
 
     assert response.status_code == 400, response.text
-
     error = response.json()["error"]
     assert error["code"] == "VALIDATION_ERROR"
     assert [field["field"] for field in error["fields"]] == [
         "satelliteImages.before.fileId"
     ]
+
+def test_submission_preserves_all_fixture_fields(valid_report_submission):
+    submission = ReportSubmission.model_validate(valid_report_submission)
+
+    assert submission.model_dump(mode="json", by_alias=True) == (
+        valid_report_submission
+        )
+
+def test_submission_rejects_unexpected_fixture_top_level_field(
+        client, valid_report_submission
+):
+    valid_report_submission["hostileSite"] = []
+
+    response = client.post("/api/v1/reports", json=valid_report_submission)
+
+    assert response.status_code == 400, response.text
+    error = response.json()["error"]
+    assert error["code"] == "VALIDATION_ERROR"
+    assert [field["field"] for field in error["fields"]] == ["hostileSite"]
